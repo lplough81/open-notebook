@@ -1,4 +1,11 @@
-#   Broodstock priming experiment Trial 11/30/26 - part of the NIFA SAS broodstock priming project
+---
+title: "Broodstock priming experiment trial 11/30/26 — NIFA SAS broodstock priming project"
+date: 2026-11-30 10:00:00 -0800
+project: Broodstock priming
+status: in progress
+tags: [priming, heat-stress, broodstock]
+---
+
 ## Background/context
 As part of the NIFA SAS project, we will be heat and immune priming broodstock before spawning to produce more resilient offspring 
 for field planting and assessment. IN order to produce the most effective prime without inducing mortality, we are trialling different
