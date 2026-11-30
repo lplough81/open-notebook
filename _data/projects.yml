@@ -1,0 +1,26 @@
+# ---------------------------------------------------------------
+#  Projects shown on the Projects page, in this order.
+#  An entry appears under a project when its front matter has
+#  `project:` set to the project's name (or one of its aliases).
+# ---------------------------------------------------------------
+
+- name: Broodstock priming
+  status: in progress            # in progress | complete | failed | on hold
+  aliases: [Priming Broodstock]
+  summary: >-
+    Heat and immune priming of oyster broodstock before spawning to produce
+    more resilient offspring for field planting and assessment. Part of the
+    NIFA SAS broodstock project.
+
+- name: Field GWAS
+  status: in progress
+  aliases: []
+  summary: >-
+    Genome-wide association study of oyster performance in field plantings.
+
+- name: Vibrio Heritability
+  status: in progress
+  aliases: []
+  summary: >-
+    Estimating the heritability of resistance to Vibrio challenge across
+    oyster families.

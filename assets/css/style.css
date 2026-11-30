@@ -94,3 +94,17 @@ h2 small { color: var(--muted); font-weight: 400; font-size: .7em; }
   body { font-size: 17px; }
   .entry-list li { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* projects page */
+.page-intro { color: var(--muted); }
+.project-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; font: 14px var(--ui); }
+.project-toc a { padding: 2px 12px; border: 1px solid var(--border); border-radius: 999px; text-decoration: none; background: var(--surface); }
+.project-toc a:hover { border-color: var(--accent); }
+.project-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 22px; margin: 22px 0; scroll-margin-top: 16px; }
+.project-card header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.project-card h2 { margin: 0; font-size: 1.45rem; }
+.project-card h3 { font: 600 13px var(--ui); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 16px 0 4px; }
+.project-card h3 small { font-size: 1em; font-weight: 400; }
+.project-summary { margin: 8px 0 0; }
+.project-empty { margin: 12px 0 0; color: var(--muted); font: italic 15px var(--ui); }
+.project-card .simple-list .status { margin-left: 6px; }

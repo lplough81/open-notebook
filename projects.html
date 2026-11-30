@@ -3,14 +3,56 @@ title: Projects
 permalink: /projects/
 ---
 <h1>Projects</h1>
-<p>Entries grouped by the <code>project:</code> field in each entry.</p>
+<p class="page-intro">Ongoing research projects and their notebook entries. Tag an entry with
+<code>project: &lt;name&gt;</code> in its front matter to list it here.</p>
 
-{% assign by_project = site.posts | where_exp: "p", "p.project" | group_by: "project" | sort: "name" %}
-{% for project in by_project %}
-<h2 id="{{ project.name | slugify }}">{{ project.name }} <small>({{ project.size }})</small></h2>
+<nav class="project-toc">
+  {% for project in site.data.projects %}<a href="#{{ project.name | slugify }}">{{ project.name }}</a>{% endfor %}
+</nav>
+
+{% assign known_names = "" | split: "" %}
+{% for project in site.data.projects %}
+  {% assign names = project.name | split: "|~|" %}
+  {% if project.aliases %}{% assign names = names | concat: project.aliases %}{% endif %}
+  {% assign known_names = known_names | concat: names %}
+  {% assign entries = "" | split: "" %}
+  {% for post in site.posts %}
+    {% if post.project and names contains post.project %}{% assign entries = entries | push: post %}{% endif %}
+  {% endfor %}
+
+<section class="project-card" id="{{ project.name | slugify }}">
+  <header>
+    <h2>{{ project.name }}</h2>
+    {% if project.status %}<span class="status status-{{ project.status | slugify }}">{{ project.status }}</span>{% endif %}
+  </header>
+  {% if project.summary %}<p class="project-summary">{{ project.summary }}</p>{% endif %}
+  {% if entries.size > 0 %}
+  <h3>Entries <small>({{ entries.size }})</small></h3>
+  <ul class="simple-list">
+    {% for post in entries %}
+    <li><time>{{ post.date | date: "%Y-%m-%d" }}</time> <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      {% if post.status %}<span class="status status-{{ post.status | slugify }}">{{ post.status }}</span>{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="project-empty">No entries yet.</p>
+  {% endif %}
+</section>
+{% endfor %}
+
+{% assign other_posts = "" | split: "" %}
+{% for post in site.posts %}
+  {% if post.project %}{% unless known_names contains post.project %}{% assign other_posts = other_posts | push: post %}{% endunless %}{% endif %}
+{% endfor %}
+{% if other_posts.size > 0 %}
+{% assign others = other_posts | group_by: "project" | sort: "name" %}
+<h2 class="month">Other</h2>
+{% for group in others %}
+<h3 id="{{ group.name | slugify }}">{{ group.name }} <small>({{ group.size }})</small></h3>
 <ul class="simple-list">
-  {% for post in project.items %}
+  {% for post in group.items %}
   <li><time>{{ post.date | date: "%Y-%m-%d" }}</time> <a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
   {% endfor %}
 </ul>
 {% endfor %}
+{% endif %}
