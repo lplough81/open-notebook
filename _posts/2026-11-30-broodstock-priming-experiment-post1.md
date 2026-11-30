@@ -10,7 +10,7 @@ tags: [priming, heat-stress, broodstock]
 As part of the NIFA SAS project, we will be heat and immune priming broodstock before spawning to produce more resilient offspring 
 for field planting and assessment. IN order to produce the most effective prime without inducing mortality, we are trialling different
 temperature exposures to test for mortality in the heat treatments. Heat will be imposed in a cyclical fashion, at 3 hours per day followed
-by a 21 hour rest at ambient for 7 days, per suggestions by the NIFA-SAS group. 
+by a 21 hour rest at ambient for 5 days, per suggestions by the NIFA-SAS group. 
 
 
 ## Previous work...
